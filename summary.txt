@@ -1,0 +1,3 @@
+Total eval entries: 30000
+Entries found in results: 17026
+Percentage of eval entries overlapping with train: 56.75%
