@@ -92,3 +92,21 @@ Also I used llms to fix my ugly pythom comments, to help me navigate the complex
 All datasets belong to their respective owners (Hugging Face, GenerTeam, etc.). MMseqs2 is used under its own license.
 
 FINAL Note: The reported overlap is given as >56% (measured: 56.75%). During MMseqs database generation I ran out of disk space and had to remove the original FASTA file. I believe this did not affect the final result, but since I have not fully verified that assumption, I report the more conservative value.
+
+
+
+# UPDATE / 2º commit
+
+Well, it looks like the carbon models are very, very good. After a review with the carbon [team](https://github.com/huggingface/carbon/issues/25), it seems the model is quite robust. I added 2 more files:
+
+- ``resolved/eval.py``: a GPT-5.5 hack of [sequence_recovery.py](https://github.com/huggingface/carbon/blob/main/evaluation/sequence_recovery.py)
+
+- ``resolved/make_contaminated_ids.py``: a GPT-5.5 adapter from ``results_end`` to a list that ``resolved/eval.py`` can understand
+
+> GPT-5.5 hack → yeah, LLMs, I just glanced over the code. It doesn’t seem to be wrong, but I haven’t manually tested all of its logic, so all of this could be a hallucination. But since the dataset was "the intended" one, this is just a quick test out of curiosity.
+
+So basically, the "contaminated" sequences give a ~59% recovery rate, while the "uncontaminated" ones give ~61%... so it’s a very robust model.
+
+I could go on a rant about why this is the case, but since I won’t test them, I don’t see the point.
+
+NOW that I see the dataset is very nice, I will try to do something cool... maybe, maybe not :V
